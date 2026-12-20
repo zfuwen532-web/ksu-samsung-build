@@ -43,6 +43,9 @@ fun getGitDescribe(): String {
 }
 
 fun getVersionCode(): Int {
+    // Let the build pass the upstream CI version number explicitly; this repo is
+    // a squashed import, so the git commit count is not meaningful here.
+    System.getenv("KSU_MANAGER_VERSION_CODE")?.toIntOrNull()?.let { return it }
     val commitCount = getGitCommitCount()
     val major = 3
     val end = 996

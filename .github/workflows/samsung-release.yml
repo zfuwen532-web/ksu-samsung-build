@@ -58,7 +58,7 @@ jobs:
           # Pin to the upstream CI build this tree is ported onto
           # (shirkneko/SukiSU "Manager CI (35102)"): a shallow checkout here has a
           # truncated history, so the commit count is not a usable version.
-          echo "code=35102" >> "$GITHUB_OUTPUT"
+          echo "code=35196" >> "$GITHUB_OUTPUT"
 
       - name: Generate keystore and export certificate
         id: export
@@ -272,7 +272,7 @@ jobs:
           SM=$(ls -d "$SDK"/cmdline-tools/*/bin/sdkmanager | head -n 1)
           test -x "$SM"
           yes | "$SM" --licenses > /dev/null || true
-          for pkg in "platform-tools" "platforms;android-36" "build-tools;36.0.0" "ndk;29.0.14206865"; do
+          for pkg in "platform-tools" "platforms;android-37.2" "build-tools;37.0.0" "ndk;30.0.16248370"; do
             "$SM" "$pkg" || echo "WARN: could not install $pkg"
           done
           NDK="$SDK/ndk/29.0.14206865"
@@ -285,6 +285,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Build with Gradle
+        env:
+          KSU_MANAGER_VERSION_CODE: ${{ needs.key.outputs.version_code }}
         run: |
           set -eux
           cd manager
